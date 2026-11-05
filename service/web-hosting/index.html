@@ -1139,6 +1139,13 @@ button{font-family:inherit;cursor:pointer;}
           },
           {
             "@type": "Offer",
+            "name": "Managed Premium Cloud Hosting",
+            "price": "165",
+            "priceCurrency": "AUD",
+            "description": "Fully managed cloud hosting with a global CDN, custom domain connection, free SSL, advanced performance optimisation, Git repository access, security configuration reviews, enhanced performance and website monitoring, form monitoring, third-party integration support, priority technical support, dedicated website management and up to 2 hours of content updates per month. Excludes GST."
+          },
+          {
+            "@type": "Offer",
             "name": "Premium Virtual Private Server Package",
             "price": "99",
             "priceCurrency": "AUD",
@@ -1146,7 +1153,14 @@ button{font-family:inherit;cursor:pointer;}
           },
           {
             "@type": "Offer",
-            "name": "Manage your Own Hosting",
+            "name": "Essential Cloud Hosting",
+            "price": "33",
+            "priceCurrency": "AUD",
+            "description": "Cloud hosting with a global CDN, custom domain connection, free SSL certificate, automatic deployments, basic uptime monitoring and standard support. Excludes GST."
+          },
+          {
+            "@type": "Offer",
+            "name": "Manage Your Own Hosting",
             "price": "33",
             "priceCurrency": "AUD",
             "description": "Up to 2GB file space, 30GB/month transfer, C-Panel access, hosted in a premium data centre in Ultimo Sydney, with daily, weekly and monthly backups to an alternate location. Excludes GST."
@@ -1176,10 +1190,10 @@ button{font-family:inherit;cursor:pointer;}
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What's the difference between the three hosting packages?",
+          "name": "What's the difference between the hosting packages?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The two Premium packages put your site on a dedicated virtual machine, so all the resources on that server are dedicated to your website. The $264 plan adds WordPress security maintenance and up to 2 hours of alterations a month. Manage your Own Hosting at $33 is shared hosting with C-Panel access in a premium data centre in Ultimo, Sydney."
+            "text": "The two Premium packages put your site on a dedicated virtual machine, so all the resources on that server are dedicated to your website. The $264 plan adds WordPress security maintenance and up to 2 hours of alterations a month. The two Cloud packages run on managed cloud hosting behind a global CDN: Managed Premium Cloud Hosting at $165 adds dedicated website management, priority technical support and up to 2 hours of content updates a month, while Essential Cloud Hosting at $33 covers CDN, SSL, automatic deployments and uptime monitoring. Manage Your Own Hosting at $33 is shared hosting with C-Panel access in a premium data centre in Ultimo, Sydney."
           }
         },
         {
@@ -1203,7 +1217,7 @@ button{font-family:inherit;cursor:pointer;}
           "name": "Do I get an SSL certificate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes on both Premium packages - an SSL certificate and full HTTPS for the whole site, along with a CDN and Web Application Firewall to help mitigate DDOs and other such attacks."
+            "text": "Yes - an SSL certificate and full HTTPS for the whole site on both Premium packages and both Cloud packages. The Premium packages also carry a Web Application Firewall to help mitigate DDOs and other such attacks; the Cloud packages sit behind a global CDN."
           }
         },
         {
@@ -1627,7 +1641,7 @@ button{font-family:inherit;cursor:pointer;}
   <div class="container">
     <div class="section__head">
       <p class="section__kicker" data-reveal>Hosting packages</p>
-      <h2 class="section__title reveal-lines">Three ways to host, <br>priced up front</h2>
+      <h2 class="section__title reveal-lines">Five ways to host, <br>priced up front</h2>
       <p class="section__sub" data-reveal>Every price below excludes GST. Not sure which fits? Talk to us and we'll guide you through the options.</p>
     </div>
 
@@ -1675,6 +1689,43 @@ button{font-family:inherit;cursor:pointer;}
         </div>
       </article>
 
+      <article class="pack pack--wide" data-reveal id="managed-cloud-hosting">
+        <span class="pack__tag">Dedicated resources</span>
+        <h3 class="pack__name">Managed Premium Cloud Hosting</h3>
+        <div class="pack__price"><b>$165</b><span>/ month +GST</span></div>
+        <p class="pack__lead">Designed for growing businesses that need reliable, fully managed cloud hosting with enhanced security, performance optimisation, and proactive website monitoring. Includes dedicated website management, priority technical support, third-party integration assistance, and up to 2 hours of monthly content updates to keep your website running smoothly.</p>
+        <div class="pack__cols">
+          <div>
+            <h4>The platform</h4>
+            <ul>
+              <li>Cloud hosting with global CDN</li>
+              <li>Custom domain connection</li>
+              <li>Advanced performance optimisation</li>
+              <li>Git repository access</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Security &amp; monitoring</h4>
+            <ul>
+              <li>Free SSL certificate</li>
+              <li>Security configuration reviews</li>
+              <li>Enhanced performance monitoring</li>
+              <li>Enhanced website monitoring</li>
+              <li>Form monitoring and troubleshooting</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Management &amp; support</h4>
+            <ul>
+              <li>Dedicated website management</li>
+              <li>Priority technical support</li>
+              <li>Third-party integration support</li>
+              <li>Up to 2 hours of content updates per month</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
       <article class="pack pack--wide" data-reveal id="premium-vps">
         <span class="pack__tag">Dedicated resources</span>
         <h3 class="pack__name">Premium Virtual Private Server Package</h3>
@@ -1709,9 +1760,39 @@ button{font-family:inherit;cursor:pointer;}
         </div>
       </article>
 
+      <article class="pack pack--wide" data-reveal id="essential-cloud-hosting">
+        <span class="pack__tag">Basic resources</span>
+        <h3 class="pack__name">Essential Cloud Hosting</h3>
+        <div class="pack__price"><b>$33</b><span>/ month +GST</span></div>
+        <p class="pack__lead">Perfect for small businesses, startups, and simple websites that need reliable, secure, and high-performance cloud hosting. Enjoy fast website delivery through a global CDN, seamless deployments, and essential security features to keep your website accessible and running smoothly. It's an affordable, hassle-free hosting solution with the essential tools and support to maintain your online presence.</p>
+        <div class="pack__cols">
+          <div>
+            <h4>The platform</h4>
+            <ul>
+              <li>Cloud hosting with global CDN</li>
+              <li>Custom domain connection</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Deployment &amp; SSL</h4>
+            <ul>
+              <li>Automatic deployments</li>
+              <li>Free SSL certificate</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Monitoring &amp; support</h4>
+            <ul>
+              <li>Basic uptime monitoring</li>
+              <li>Standard support</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
       <article class="pack pack--wide" data-reveal id="self-managed-hosting">
         <span class="pack__tag">Self-managed</span>
-        <h3 class="pack__name">Manage your Own Hosting</h3>
+        <h3 class="pack__name">Manage Your Own Hosting</h3>
         <div class="pack__price"><b>$33</b><span>/ month +GST</span></div>
         <p class="pack__lead">Shared hosting with C-Panel access, in a premium Australian data centre. You drive it, we keep the lights on and the backups running.</p>
         <div class="pack__cols">
@@ -1809,10 +1890,11 @@ button{font-family:inherit;cursor:pointer;}
       </div>
       <div class="faq__list js-faq" id="faqList">
         <div class="faq__item" data-reveal>
-          <h3 class="faq__q"><button class="faq__btn" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span class="faq__num">01</span><span class="faq__label">What's the difference between the three packages?</span><span class="faq__icon" aria-hidden="true"><i></i><i></i></span></button></h3>
+          <h3 class="faq__q"><button class="faq__btn" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span class="faq__num">01</span><span class="faq__label">What's the difference between the packages?</span><span class="faq__icon" aria-hidden="true"><i></i><i></i></span></button></h3>
           <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq__a-inner"><div class="faq__a-body">
             <p>The two Premium packages put your site on a dedicated virtual machine, so all the resources on that server are dedicated to your website and not shared with others. The $264 plan adds WordPress security maintenance &mdash; regular updates, plugin patching, and up to 2 hours of alterations a month.</p>
-            <p>Manage your Own Hosting at $33 is shared hosting with C-Panel access in a premium data centre in Ultimo, Sydney. You look after the site; we handle the hosting and the backups.</p>
+            <p>The two Cloud packages run on managed cloud hosting behind a global CDN. Managed Premium Cloud Hosting at $165 adds dedicated website management, priority technical support and up to 2 hours of content updates a month; Essential Cloud Hosting at $33 covers the essentials &mdash; CDN, SSL, automatic deployments and uptime monitoring.</p>
+            <p>Manage Your Own Hosting at $33 is shared hosting with C-Panel access in a premium data centre in Ultimo, Sydney. You look after the site; we handle the hosting and the backups.</p>
           </div></div></div>
         </div>
         <div class="faq__item" data-reveal>
@@ -1830,7 +1912,7 @@ button{font-family:inherit;cursor:pointer;}
         <div class="faq__item" data-reveal>
           <h3 class="faq__q"><button class="faq__btn" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span class="faq__num">04</span><span class="faq__label">Do I get an SSL certificate?</span><span class="faq__icon" aria-hidden="true"><i></i><i></i></span></button></h3>
           <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq__a-inner"><div class="faq__a-body">
-            <p>Yes on both Premium packages &mdash; an SSL certificate and full HTTPS for the whole site, along with a CDN and Web Application Firewall to help mitigate DDOs and other such attacks.</p>
+            <p>Yes &mdash; an SSL certificate and full HTTPS for the whole site on both Premium packages and both Cloud packages. The Premium packages also carry a Web Application Firewall to help mitigate DDOs and other such attacks; the Cloud packages sit behind a global CDN.</p>
           </div></div></div>
         </div>
         <div class="faq__item" data-reveal>

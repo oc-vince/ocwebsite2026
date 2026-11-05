@@ -35,9 +35,13 @@ build(TPL,'service/web-development/index.html',
 OFFERS=[
  {"@type":"Offer","name":"Premium Managed Virtual Private Server + WordPress Security Maintenance","price":"264","priceCurrency":"AUD",
   "description":"Dedicated virtual machine (1 CPU, 2GB RAM, 20GB SSD), CDN with Web Application Firewall, SSL, weekly VM snapshots and daily backups, WordPress updates, domain and DNS management, and up to 2 hours of alterations per month. Excludes GST."},
+ {"@type":"Offer","name":"Managed Premium Cloud Hosting","price":"165","priceCurrency":"AUD",
+  "description":"Fully managed cloud hosting with a global CDN, custom domain connection, free SSL, advanced performance optimisation, Git repository access, security configuration reviews, enhanced performance and website monitoring, form monitoring, third-party integration support, priority technical support, dedicated website management and up to 2 hours of content updates per month. Excludes GST."},
  {"@type":"Offer","name":"Premium Virtual Private Server Package","price":"99","priceCurrency":"AUD",
   "description":"Dedicated virtual machine (1 CPU, 2GB RAM, 20GB SSD), CDN with Web Application Firewall, SSL, weekly VM snapshots and daily backups, monitoring, 500GB traffic per month, domain and DNS management. Excludes GST."},
- {"@type":"Offer","name":"Manage your Own Hosting","price":"33","priceCurrency":"AUD",
+ {"@type":"Offer","name":"Essential Cloud Hosting","price":"33","priceCurrency":"AUD",
+  "description":"Cloud hosting with a global CDN, custom domain connection, free SSL certificate, automatic deployments, basic uptime monitoring and standard support. Excludes GST."},
+ {"@type":"Offer","name":"Manage Your Own Hosting","price":"33","priceCurrency":"AUD",
   "description":"Up to 2GB file space, 30GB/month transfer, C-Panel access, hosted in a premium data centre in Ultimo Sydney, with daily, weekly and monthly backups to an alternate location. Excludes GST."}]
 
 build(TPL,'service/web-hosting/index.html',
@@ -48,10 +52,10 @@ build(TPL,'service/web-hosting/index.html',
  ld('Web Hosting & Domains','web-hosting',
     'Australian web hosting packages - managed and self-managed VPS hosting, WordPress security maintenance, SSL, daily backups, DNS and domain name management.',
     'Web Hosting',[
-  ("What's the difference between the three hosting packages?","The two Premium packages put your site on a dedicated virtual machine, so all the resources on that server are dedicated to your website. The $264 plan adds WordPress security maintenance and up to 2 hours of alterations a month. Manage your Own Hosting at $33 is shared hosting with C-Panel access in a premium data centre in Ultimo, Sydney."),
+  ("What's the difference between the hosting packages?","The two Premium packages put your site on a dedicated virtual machine, so all the resources on that server are dedicated to your website. The $264 plan adds WordPress security maintenance and up to 2 hours of alterations a month. The two Cloud packages run on managed cloud hosting behind a global CDN: Managed Premium Cloud Hosting at $165 adds dedicated website management, priority technical support and up to 2 hours of content updates a month, while Essential Cloud Hosting at $33 covers CDN, SSL, automatic deployments and uptime monitoring. Manage Your Own Hosting at $33 is shared hosting with C-Panel access in a premium data centre in Ultimo, Sydney."),
   ("Is my domain renewal included in the price?","Domain name management is included on both Premium packages so your domain renewal never lapses, but the actual domain renewal price is not included in the monthly fee."),
   ("Where is my website actually hosted?","In Australia. Self-managed hosting sits in a premium data centre in Ultimo, Sydney, with daily, weekly and monthly backups performed to an alternate location to the server."),
-  ("Do I get an SSL certificate?","Yes on both Premium packages - an SSL certificate and full HTTPS for the whole site, along with a CDN and Web Application Firewall to help mitigate DDOs and other such attacks."),
+  ("Do I get an SSL certificate?","Yes - an SSL certificate and full HTTPS for the whole site on both Premium packages and both Cloud packages. The Premium packages also carry a Web Application Firewall to help mitigate DDOs and other such attacks; the Cloud packages sit behind a global CDN."),
   ("Can you move my site from another host?","Yes. Whether you're launching a new website or looking to switch to a reliable web hosting provider, we're here to help, including handling the domain transfer from your current registrar."),
  ], OFFERS),'svc2_css.txt','wh_main.html')
 
