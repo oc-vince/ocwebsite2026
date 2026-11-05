@@ -706,6 +706,10 @@ button{font-family:inherit;cursor:pointer;}
 .tier b{font-family:var(--font-display);font-size:17px;color:var(--navy);}
 .pack__foot{margin-top:auto;padding-top:26px;}
 .packs-note{margin-top:24px;font-size:13.5px;color:var(--grey-light);}
+/* fair-use note inside a package card - sits under the feature columns */
+.pack__note{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:13.2px;font-style:italic;line-height:1.72;color:var(--grey-light);}
+.pack--dark .pack__note{border-top-color:rgba(255,255,255,.15);color:rgba(255,255,255,.58);}
 
 /* --- responsive --- */
 @media (max-width:1000px){
@@ -1727,6 +1731,7 @@ button{font-family:inherit;cursor:pointer;}
             </ul>
           </div>
         </div>
+        <p class="pack__note">The pricing listed above reflects typical usage for each tier. Websites with higher-than-average traffic, bandwidth, or CPU demands may incur additional charges or require a custom quote. Contact us to discuss a plan suited to your site's needs.</p>
       </article>
 
       <article class="pack pack--wide" data-reveal id="premium-vps">
@@ -1795,6 +1800,7 @@ button{font-family:inherit;cursor:pointer;}
             </ul>
           </div>
         </div>
+        <p class="pack__note">The pricing listed above reflects typical usage for each tier. Websites with higher-than-average traffic, bandwidth, or CPU demands may incur additional charges or require a custom quote. Contact us to discuss a plan suited to your site's needs.</p>
       </article>
 
       <article class="pack pack--wide" data-reveal id="self-managed-hosting">
