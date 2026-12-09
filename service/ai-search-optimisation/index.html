@@ -1098,19 +1098,6 @@ button{font-family:inherit;cursor:pointer;}
           },
           {
             "@type": "Offer",
-            "name": "GEO Authority",
-            "price": "1375",
-            "priceCurrency": "AUD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "1375",
-              "priceCurrency": "AUD",
-              "unitText": "MONTH",
-              "valueAddedTaxIncluded": false
-            }
-          },
-          {
-            "@type": "Offer",
             "name": "GEO Growth",
             "price": "1050",
             "priceCurrency": "AUD",
@@ -1203,7 +1190,7 @@ button{font-family:inherit;cursor:pointer;}
           "name": "Is GEO included in my SEO plan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our SEO plans are now SEO + GEO plans, from $550 a month +GST. Every tier includes AI search research, an AI crawler access check, schema markup and answer-ready content. If you only want AI search optimisation, our GEO packages start at $250 a month +GST."
+            "text": "Yes. Our SEO plans are now SEO + GEO plans, from $550 a month +GST. Every tier includes AI search research, an AI crawler access check, schema markup and an answer-ready homepage. If you only want AI search optimisation, our GEO packages start at $250 a month +GST."
           }
         },
         {
@@ -1243,7 +1230,7 @@ button{font-family:inherit;cursor:pointer;}
           "name": "How do you measure results?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every plan includes monthly traffic and ranking reports. GEO packages add monthly AI visibility and citation monitoring: we track how often your business is mentioned and cited for an agreed set of questions, plus AI referral traffic and enquiries in Google Analytics."
+            "text": "SEO + GEO plans include monthly traffic and ranking reports, plus AI visibility and citation monitoring (quarterly on Starter, monthly on the other tiers). GEO-only packages include monthly AI visibility and citation monitoring. We track how often your business is mentioned and cited for an agreed set of questions, plus AI referral traffic and enquiries in Google Analytics."
           }
         },
         {
@@ -1251,7 +1238,7 @@ button{font-family:inherit;cursor:pointer;}
           "name": "How much does AI search optimisation cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SEO + GEO plans run from $550 to $1,375 a month +GST. GEO-only packages run from $250 to $1,375 a month +GST. The difference between tiers is how much new content and authority-building we do each month."
+            "text": "SEO + GEO plans run from $550 to $1,375 a month +GST. GEO-only packages run from $250 to $1,050 a month +GST. The difference between tiers is how much new content and authority-building we do each month."
           }
         }
       ]
@@ -1361,6 +1348,10 @@ button{font-family:inherit;cursor:pointer;}
                 <a class="mega__item" href="/service/seo-services/">
                   <span class="mega__ico"><img src="/images/submenus/SEO-Services.svg" alt="" width="46" height="38" loading="lazy" decoding="async"></span>
                   <span><b>SEO Services</b><span>Improve your search visibility, rankings, and organic traffic with proven SEO strategies.</span></span>
+                </a>
+                <a class="mega__item" href="/service/ai-search-optimisation/">
+                  <span class="mega__ico"><img src="/images/submenus/SEO-Services.svg" alt="" width="46" height="38" loading="lazy" decoding="async"></span>
+                  <span><b>AI Search Optimisation (GEO)</b><span>Get your business found and cited by ChatGPT, Gemini, Copilot and AI Overviews.</span></span>
                 </a>
                 <a class="mega__item" href="/service/google-ads/">
                   <span class="mega__ico"><img src="/images/submenus/Google-Ads.svg" alt="" width="46" height="44" loading="lazy" decoding="async"></span>
@@ -1538,6 +1529,7 @@ button{font-family:inherit;cursor:pointer;}
       <button class="mmenu__toggle" aria-expanded="false">Digital Marketing <i class="chev"></i></button>
       <div class="mmenu__sub">
         <a href="/service/seo-services/">SEO Services</a>
+        <a href="/service/ai-search-optimisation/">AI Search Optimisation (GEO)</a>
         <a href="/service/google-ads/">Google Ads</a>
         <a href="/service/social-media-marketing/">Social Media Marketing</a>
         <a href="/service/copywriting/">Content &amp; Copywriting</a>
@@ -1736,7 +1728,7 @@ button{font-family:inherit;cursor:pointer;}
 
     <div class="pack-start" data-reveal style="margin-top:clamp(28px,4vh,40px);padding:clamp(20px,2.6vw,30px);border-radius:var(--radius);background:var(--blue-soft);">
       <h3 style="font-family:var(--font-display);font-size:18px;color:var(--navy);">Every plan starts with</h3>
-      <p style="margin-top:8px;color:var(--grey);font-size:15px;line-height:1.75;">AI search and competitor visibility research &middot; meta tag and on-page optimisation &middot; answer-ready content and FAQs for your key pages &middot; an AI crawler access check (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) &middot; schema markup &middot; a technical SEO check &middot; an llms.txt file for AI tools.</p>
+      <p style="margin-top:8px;color:var(--grey);font-size:15px;line-height:1.75;">AI search and competitor visibility research &middot; meta tag and on-page optimisation &middot; an answer-ready homepage and FAQs &middot; an AI crawler access check (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) &middot; schema markup &middot; a technical SEO check &middot; an llms.txt file for AI tools.</p>
     </div>
 
     <div class="packs packs--4">
@@ -1746,14 +1738,16 @@ button{font-family:inherit;cursor:pointer;}
         <div class="pack__price"><b>$1,375</b><span>/ month +GST</span></div>
         <p class="pack__lead">Full search and AI visibility programme, with authority building every month.</p>
         <ul>
-          <li>2 pages or posts reworked with answer-first formatting</li>
+          <li>1 page or post reworked with answer-first formatting</li>
           <li>1 AI-focused blog article</li>
-          <li>2 high-authority articles (case studies, expert pieces)</li>
-          <li>1 guest post opportunity</li>
+          <li>1 authority piece a month (a high-authority article or a guest post, alternating)</li>
+          <li>Local PR outreach</li>
+          <li>Review support and monitoring</li>
           <li>5 business listing citations</li>
           <li>Google Business Profile posts</li>
           <li>Onsite checks and monitoring</li>
           <li>Monthly traffic and ranking reports</li>
+          <li>Monthly AI visibility and citation monitoring</li>
         </ul>
         <div class="pack__foot"><a class="tlink" href="/book/">Talk to us about SEO + GEO Authority <span class="arrow">&rarr;</span></a></div>
       </article>
@@ -1762,14 +1756,14 @@ button{font-family:inherit;cursor:pointer;}
         <div class="pack__price"><b>$1,050</b><span>/ month +GST</span></div>
         <p class="pack__lead">Strong ongoing content and authority for competitive markets.</p>
         <ul>
-          <li>2 pages or posts reworked with answer-first formatting</li>
           <li>1 AI-focused blog article</li>
-          <li>1 high-authority article</li>
           <li>1 guest post opportunity</li>
+          <li>Review support and monitoring</li>
           <li>5 business listing citations</li>
           <li>Google Business Profile posts</li>
           <li>Onsite checks and monitoring</li>
           <li>Monthly traffic and ranking reports</li>
+          <li>Monthly AI visibility and citation monitoring</li>
         </ul>
         <div class="pack__foot"><a class="tlink" href="/book/">Talk to us about SEO + GEO Growth <span class="arrow">&rarr;</span></a></div>
       </article>
@@ -1778,12 +1772,13 @@ button{font-family:inherit;cursor:pointer;}
         <div class="pack__price"><b>$850</b><span>/ month +GST</span></div>
         <p class="pack__lead">Steady monthly content and local visibility.</p>
         <ul>
-          <li>1 page or post reworked with answer-first formatting</li>
           <li>1 AI-focused blog article</li>
+          <li>Review support and monitoring</li>
           <li>5 business listing citations</li>
           <li>Google Business Profile posts</li>
           <li>Onsite checks and monitoring</li>
           <li>Monthly traffic and ranking reports</li>
+          <li>Monthly AI visibility and citation monitoring</li>
         </ul>
         <div class="pack__foot"><a class="tlink" href="/book/">Talk to us about SEO + GEO Essentials <span class="arrow">&rarr;</span></a></div>
       </article>
@@ -1792,11 +1787,11 @@ button{font-family:inherit;cursor:pointer;}
         <div class="pack__price"><b>$550</b><span>/ month +GST</span></div>
         <p class="pack__lead">The essentials for smaller businesses and local services.</p>
         <ul>
-          <li>1 page or post reworked with answer-first formatting</li>
           <li>5 business listing citations</li>
           <li>Google Business Profile posts</li>
           <li>Onsite checks and monitoring</li>
           <li>Monthly traffic and ranking reports</li>
+          <li>Quarterly AI visibility and citation monitoring</li>
         </ul>
         <div class="pack__foot"><a class="tlink" href="/book/">Talk to us about SEO + GEO Starter <span class="arrow">&rarr;</span></a></div>
       </article>
@@ -1807,7 +1802,6 @@ button{font-family:inherit;cursor:pointer;}
         <h3>GEO packages: AI search without the SEO</h3>
         <p>For businesses that already have SEO covered, or only want to focus on AI search. GEO packages include monthly AI visibility and citation monitoring, and quarterly research into the questions people ask AI about your industry.</p>
       </div>
-      <div class="geo-only__row"><b>GEO Authority</b><span>Full GEO strategy, content, authority building and monitoring</span><em>$1,375 <small>/ month +GST</small></em></div>
       <div class="geo-only__row"><b>GEO Growth</b><span>Strong ongoing AI visibility and content strategy</span><em>$1,050 <small>/ month +GST</small></em></div>
       <div class="geo-only__row"><b>GEO Essentials</b><span>Core AI optimisation and monitoring</span><em>$850 <small>/ month +GST</small></em></div>
       <div class="geo-only__row"><b>GEO Starter</b><span>Core page optimisation, local citations and monthly AI visibility monitoring</span><em>$550 <small>/ month +GST</small></em></div>
@@ -1848,7 +1842,7 @@ button{font-family:inherit;cursor:pointer;}
       </article>
       <article class="mk-rank__row" data-reveal>
         <div class="mk-rank__pos"><b>06</b><span class="mk-rank__bar"><i style="width:38%"></i></span></div>
-        <div><h3>Monitoring and reporting</h3><p>Every plan gets monthly traffic and ranking reports. GEO packages add monthly AI visibility and citation monitoring, so you can see where AI tools mention you and what we&rsquo;re doing next.</p></div>
+        <div><h3>Monitoring and reporting</h3><p>SEO + GEO plans get monthly traffic and ranking reports and AI visibility monitoring. GEO-only packages get monthly AI visibility and citation monitoring, so you can see where AI tools mention you and what we&rsquo;re doing next.</p></div>
       </article>
     </div>
   </div>
@@ -1950,7 +1944,7 @@ button{font-family:inherit;cursor:pointer;}
           </h3>
           <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
             <div class="faq__a-inner"><div class="faq__a-body">
-              <p>Yes. Our SEO plans are now SEO + GEO plans, from $550 a month +GST. Every tier includes AI search research, an AI crawler access check, schema markup and answer-ready content. If you only want AI search optimisation, our GEO packages start at $250 a month +GST.</p>
+              <p>Yes. Our SEO plans are now SEO + GEO plans, from $550 a month +GST. Every tier includes AI search research, an AI crawler access check, schema markup and an answer-ready homepage. If you only want AI search optimisation, our GEO packages start at $250 a month +GST.</p>
             </div></div>
           </div>
         </div>
@@ -2020,7 +2014,7 @@ button{font-family:inherit;cursor:pointer;}
           </h3>
           <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7">
             <div class="faq__a-inner"><div class="faq__a-body">
-              <p>Every plan includes monthly traffic and ranking reports. GEO packages add monthly AI visibility and citation monitoring: we track how often your business is mentioned and cited for an agreed set of questions, plus AI referral traffic and enquiries in Google Analytics.</p>
+              <p>SEO + GEO plans include monthly traffic and ranking reports, plus AI visibility and citation monitoring (quarterly on Starter, monthly on the other tiers). GEO-only packages include monthly AI visibility and citation monitoring. We track how often your business is mentioned and cited for an agreed set of questions, plus AI referral traffic and enquiries in Google Analytics.</p>
             </div></div>
           </div>
         </div>
@@ -2034,7 +2028,7 @@ button{font-family:inherit;cursor:pointer;}
           </h3>
           <div class="faq__a" id="faq-a8" role="region" aria-labelledby="faq-q8">
             <div class="faq__a-inner"><div class="faq__a-body">
-              <p>SEO + GEO plans run from $550 to $1,375 a month +GST. GEO-only packages run from $250 to $1,375 a month +GST. The difference between tiers is how much new content and authority-building we do each month.</p>
+              <p>SEO + GEO plans run from $550 to $1,375 a month +GST. GEO-only packages run from $250 to $1,050 a month +GST. The difference between tiers is how much new content and authority-building we do each month.</p>
             </div></div>
           </div>
         </div>
