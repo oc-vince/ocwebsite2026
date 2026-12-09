@@ -1589,7 +1589,146 @@ button{font-family:inherit;cursor:pointer;}
 
     <div class="hero__media" data-reveal>
       <div class="ph ph--video">
-        <img src="/images/geo/geo-hero.svg" width="1200" height="800" alt="An AI assistant answering a question with &quot;Your business&quot; listed first as a cited recommendation" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <!-- Inlined rather than <img src>: prefers-reduced-motion does not reach
+             an SVG loaded as an image, so the build-in would play for people who
+             asked for less motion. preserveAspectRatio="slice" reproduces the
+             object-fit:cover the <img> had. -->
+        <svg xmlns="http://www.w3.org/2000/svg" id="geoHero" viewBox="0 0 1200 800" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block" role="img" aria-label="An AI assistant answering a question with Your business listed first as a cited recommendation" xmlns:c2pa="http://c2pa.org/manifest">
+          <defs>
+            <linearGradient id="ghBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16355A"/><stop offset="1" stop-color="#0E2540"/></linearGradient>
+            <radialGradient id="ghGlow" cx="0.75" cy="0.25" r="0.6"><stop offset="0" stop-color="#1487D8" stop-opacity="0.35"/><stop offset="1" stop-color="#1487D8" stop-opacity="0"/></radialGradient>
+            <filter id="ghSh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.35"/></filter>
+          </defs>
+
+          <style>
+            /* This block is NOT scoped to the SVG when the file is inlined in a page,
+               so every selector is anchored to #geoHero, every class carries a gh-
+               prefix and every id and keyframe name is prefixed too. The page already
+               uses names like card and rank, which is exactly what this avoids. */
+
+            /* The resting state below is the finished picture. Nothing animates until
+               .gh-go is set, and each keyframe set runs from a hidden state and fills
+               backwards. So wherever the animation does not run - reduced motion, no
+               JavaScript, a renderer that ignores CSS - the illustration still reads
+               correctly rather than sitting empty. */
+            #geoHero .gh-an { animation-duration: .62s; animation-timing-function: cubic-bezier(.22,1,.36,1);
+                              animation-fill-mode: both; transform-box: fill-box; }
+
+            @keyframes ghRise  { from { opacity: 0; transform: translateY(18px) scale(.965); } }
+            @keyframes ghUp    { from { opacity: 0; transform: translateY(12px); } }
+            @keyframes ghIn    { from { opacity: 0; transform: translateX(54px); } }
+            @keyframes ghWipe  { from { transform: scaleX(0); } }
+            @keyframes ghPop   { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.09); } 100% { opacity: 1; transform: scale(1); } }
+            @keyframes ghFade  { from { opacity: 0; } }
+
+            #geoHero.gh-go .gh-win      { animation-name: ghRise; }
+            #geoHero.gh-go .gh-chrome   { animation-name: ghFade; animation-delay: .55s; }
+            #geoHero.gh-go .gh-ask      { animation-name: ghIn;   animation-delay: 1.00s; transform-origin: right center; }
+            #geoHero.gh-go .gh-avatar   { animation-name: ghPop;  animation-delay: 1.70s; transform-origin: center; }
+            #geoHero.gh-go .gh-line     { animation-name: ghWipe; animation-duration: .5s; transform-origin: left center; }
+            #geoHero.gh-go .gh-line1    { animation-delay: 1.95s; }
+            #geoHero.gh-go .gh-line2    { animation-delay: 2.10s; }
+            #geoHero.gh-go .gh-line3    { animation-delay: 2.25s; }
+            #geoHero.gh-go .gh-reclabel { animation-name: ghUp;   animation-delay: 2.75s; }
+            #geoHero.gh-go .gh-card     { animation-name: ghRise; animation-delay: 3.10s; transform-origin: center; }
+            #geoHero.gh-go .gh-rank     { animation-name: ghPop;  animation-delay: 3.55s; animation-duration: .5s;  transform-origin: center; }
+            #geoHero.gh-go .gh-cited    { animation-name: ghPop;  animation-delay: 3.95s; animation-duration: .55s; transform-origin: center; }
+            #geoHero.gh-go .gh-row2     { animation-name: ghUp;   animation-delay: 4.25s; }
+            #geoHero.gh-go .gh-row3     { animation-name: ghUp;   animation-delay: 4.45s; }
+            #geoHero.gh-go .gh-srclabel { animation-name: ghFade; animation-delay: 4.80s; }
+            #geoHero.gh-go .gh-chip     { animation-name: ghUp;   animation-delay: 4.95s; }
+            #geoHero.gh-go .gh-brand    { animation-name: ghPop;  animation-delay: 5.05s; animation-duration: .5s; transform-origin: center; }
+
+            /* Once the sequence has played, four things keep breathing so the hero is
+               never completely still - none fast enough to pull the eye off the copy
+               beside it. */
+            @keyframes ghBreathe { 0%,100% { opacity: .9; } 50% { opacity: 1; } }
+            @keyframes ghRing    { 0%,100% { stroke-opacity: 1; } 50% { stroke-opacity: .45; } }
+            @keyframes ghTwinkle { 0%,100% { opacity: .12; } 50% { opacity: .26; } }
+
+            #geoHero.gh-go .gh-wash    { animation: ghBreathe 9s   ease-in-out 5.6s infinite; }
+            #geoHero.gh-go .gh-cardbg  { animation: ghRing    3.8s ease-in-out 5.6s infinite; }
+            #geoHero.gh-go .gh-chipring{ animation: ghRing    3.8s ease-in-out 6.4s infinite; }
+            #geoHero.gh-go .gh-dots    { animation: ghTwinkle 7s   ease-in-out 5.6s infinite; }
+
+            @media (prefers-reduced-motion: reduce) {
+              #geoHero.gh-go .gh-an, #geoHero.gh-go .gh-wash, #geoHero.gh-go .gh-cardbg,
+              #geoHero.gh-go .gh-chipring, #geoHero.gh-go .gh-dots { animation: none !important; }
+            }
+          </style>
+
+          <rect width="1200" height="800" fill="url(#ghBg)"/>
+          <rect class="gh-wash" width="1200" height="800" fill="url(#ghGlow)"/>
+          <g class="gh-dots" fill="#1487D8" opacity="0.18">
+            <circle cx="90" cy="110" r="5"/><circle cx="130" cy="110" r="5"/><circle cx="170" cy="110" r="5"/>
+            <circle cx="90" cy="150" r="5"/><circle cx="130" cy="150" r="5"/><circle cx="90" cy="190" r="5"/>
+            <circle cx="1110" cy="690" r="5"/><circle cx="1070" cy="690" r="5"/><circle cx="1110" cy="650" r="5"/>
+          </g>
+
+          <!-- chat window -->
+          <g class="gh-an gh-win">
+            <g filter="url(#ghSh)">
+              <rect x="230" y="110" width="740" height="580" rx="24" fill="#FFFFFF"/>
+            </g>
+            <rect x="230" y="110" width="740" height="64" rx="24" fill="#F2F5F8"/>
+            <rect x="230" y="150" width="740" height="24" fill="#F2F5F8"/>
+          </g>
+          <g class="gh-an gh-chrome">
+            <circle cx="268" cy="142" r="7" fill="#CDD3D9"/><circle cx="292" cy="142" r="7" fill="#CDD3D9"/><circle cx="316" cy="142" r="7" fill="#CDD3D9"/>
+            <text x="600" y="148" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" fill="#8F9AA5">AI assistant</text>
+          </g>
+
+          <!-- user question -->
+          <g class="gh-an gh-ask">
+            <rect x="520" y="210" width="410" height="64" rx="20" fill="#1487D8"/>
+            <text x="545" y="250" font-family="Inter, Arial, sans-serif" font-size="20" fill="#FFFFFF">Who can help with this in Sydney?</text>
+          </g>
+
+          <!-- AI answer -->
+          <g class="gh-an gh-avatar">
+            <circle cx="290" cy="330" r="22" fill="#16355A"/>
+            <path d="M281 330 l6 6 l12 -13" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <rect class="gh-an gh-line gh-line1" x="330" y="312" width="560" height="14" rx="7" fill="#CDD3D9"/>
+          <rect class="gh-an gh-line gh-line2" x="330" y="340" width="500" height="14" rx="7" fill="#CDD3D9"/>
+          <rect class="gh-an gh-line gh-line3" x="330" y="368" width="420" height="14" rx="7" fill="#CDD3D9"/>
+
+          <!-- recommendations -->
+          <text class="gh-an gh-reclabel" x="330" y="430" font-family="Sora, Inter, Arial, sans-serif" font-weight="700" font-size="18" fill="#16355A">Recommended</text>
+          <g class="gh-an gh-card">
+            <rect class="gh-cardbg" x="330" y="450" width="560" height="62" rx="14" fill="#E8F3FC" stroke="#1487D8" stroke-width="3"/>
+            <g class="gh-an gh-rank">
+              <circle cx="362" cy="481" r="14" fill="#1487D8"/>
+              <text x="362" y="487" text-anchor="middle" font-family="Sora, Inter, Arial, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">1</text>
+            </g>
+            <text x="392" y="488" font-family="Sora, Inter, Arial, sans-serif" font-weight="700" font-size="21" fill="#16355A">Your business</text>
+            <g class="gh-an gh-cited">
+              <rect x="772" y="466" width="100" height="30" rx="15" fill="#1487D8"/>
+              <text x="822" y="487" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Cited</text>
+            </g>
+          </g>
+          <g class="gh-an gh-row2">
+            <rect x="330" y="524" width="560" height="52" rx="14" fill="#F2F5F8"/>
+            <circle cx="362" cy="550" r="12" fill="#CDD3D9"/>
+            <rect x="392" y="543" width="210" height="14" rx="7" fill="#CDD3D9"/>
+          </g>
+          <g class="gh-an gh-row3">
+            <rect x="330" y="586" width="560" height="52" rx="14" fill="#F2F5F8"/>
+            <circle cx="362" cy="612" r="12" fill="#CDD3D9"/>
+            <rect x="392" y="605" width="170" height="14" rx="7" fill="#CDD3D9"/>
+          </g>
+
+          <!-- source chips -->
+          <g class="gh-an gh-srclabel" font-family="Inter, Arial, sans-serif" font-size="14" fill="#8F9AA5">
+            <text x="330" y="664">Sources:</text>
+          </g>
+          <g class="gh-an gh-brand">
+            <rect class="gh-chipring" x="400" y="647" width="150" height="26" rx="13" fill="#E8F3FC" stroke="#1487D8" stroke-width="1.5"/>
+            <text x="475" y="665" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#1487D8">yourbusiness.com.au</text>
+          </g>
+          <rect class="gh-an gh-chip" x="560" y="647" width="90" height="26" rx="13" fill="#F2F5F8"/>
+          <rect class="gh-an gh-chip" x="660" y="647" width="90" height="26" rx="13" fill="#F2F5F8"/>
+        <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0ZGJkMTlhOC1lMWIzLTRlMDgtOTgyZS0wMzE2MGYwNTkwZjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDR/VSqBmDjX/2E4o4rkkK8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjMTFmYzdmMy1iNWY2LTQ3NDctYTU4Mi0yOWEyZWJhYzZmYjFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYDjAM7nSyyFsrii73P+gnAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKSVAyDIVoi3i4xkGRtMoGFjEQjjzW69XeASbp62o/V2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEswu/F5M34EX+fVw6gIwewAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGMYsPlKghfB+uvRSGiLp5kmvZCPRpXU+pHWlooTZNQJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSLWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRkYmQxOWE4LWUxYjMtNGUwOC05ODJlLTAzMTYwZjA1OTBmMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYzYTM3OWEwLTFiNTctNGY1My1iMTFkLTVlYjZkNGZmYmRmZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCApJUDIMhWiLeLjGQZG0ygYWMRCOPNbr1d4BJunraj9XaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggJnpdEG++UZGi/Vas1AuycZjHLqF3N3gEx61+ENYcaumiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggeBImu6QfjMNK38Ieok/Ypllj1kYv/wSuTff7fiogXQx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPmAkxmAtZEWmA2d6q8WrdcLe0VLWHCC5MDt98/10n06ooz32QmuSivycuFjg9YptN4wbiR/ifdrelfpGPYxIx0=</c2pa:manifest></metadata></svg>
       </div>
       <div class="hero__badge">
         <i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4L20 20"/></svg></i>
@@ -2934,6 +3073,30 @@ window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
   function reset(){ blurNav(); }
   if (mq.addEventListener) mq.addEventListener('change', reset);
   else if (mq.addListener) mq.addListener(reset);
+})();
+</script>
+<script>
+/* The hero illustration is inlined, so its CSS animation would otherwise start
+   while the preloader is still covering the page and be half over by the time
+   anyone sees it. Nothing animates until .gh-go is set, which happens on the
+   signal the page already gives when the preloader lifts. If this never runs -
+   no JavaScript, a thrown error - the illustration simply shows its finished
+   state, which is the resting state in the SVG's own CSS. */
+(function(){
+  var svg = document.getElementById('geoHero');
+  if (!svg) return;
+  var started = false;
+  function play(){ if (started) return; started = true; svg.classList.add('gh-go'); }
+  var header = document.getElementById('header');
+  if (!header) { play(); return; }
+  if (header.classList.contains('is-visible')) { play(); return; }
+  if (typeof MutationObserver === 'function') {
+    var mo = new MutationObserver(function(){
+      if (header.classList.contains('is-visible')) { mo.disconnect(); play(); }
+    });
+    mo.observe(header, { attributes: true, attributeFilter: ['class'] });
+  }
+  window.setTimeout(play, 8000);
 })();
 </script>
 </body>
